@@ -32,10 +32,20 @@ a.btn.main .d{color:#2c1458}
 .ic svg{width:22px;height:22px;fill:currentColor}
 .t{font-weight:600;display:block}
 .d{font-size:14px;color:var(--mute);display:block}
+.frames{padding:16px;border-radius:16px;background:var(--acc);color:#14072b}
+.frames .head{display:flex;align-items:center;gap:14px}
+.frames .ic{background:rgba(20,7,43,.15)}
+.frames h2{font:inherit;font-weight:600;margin:0}
+.frames .d{color:#2c1458}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.duo a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:8px;border-radius:12px;background:#14072b;color:var(--ink);font-weight:600;text-decoration:none;transition:transform .15s}
+.duo a:hover,.duo a:focus-visible{transform:translateY(-2px);outline:2px solid var(--ink);outline-offset:-2px}
+.duo svg{flex:none;width:20px;height:20px;fill:var(--acc)}
 .soon{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;border-radius:16px;border:1px dashed var(--line);color:var(--mute)}
 .tag{margin-left:auto;flex:none;font-size:13px;font-weight:600;background:var(--hot);color:#14072b;border-radius:99px;padding:3px 10px}
 footer{text-align:center;color:var(--mute);font-size:13px;margin-top:28px}
-@media(prefers-reduced-motion:reduce){a.btn{transition:none}a.btn:hover{transform:none}}
+@media(max-width:350px){.duo a{font-size:14px;gap:6px}.duo svg{width:16px;height:16px}}
+@media(prefers-reduced-motion:reduce){a.btn,.duo a{transition:none}a.btn:hover,.duo a:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -60,14 +70,18 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:28px}
   };
   // Para adicionar o curso: troque soon:true por url:"https://..."
   const links=[
-    {ic:'mw',t:'Baixe o STL do frame',d:'MakerWorld: frames e canopies grátis',url:'https://makerworld.com/pt/models/3877671-ph-2-cinewhoop-frame-com-dutos-canopy-shark',main:true},
+    // Os dois botões abrem o perfil: modelo novo aparece lá sozinho
+    {ic:'mw',t:'Frames FPV',d:'Todos os meus modelos, STL grátis',duo:[
+      {ic:'mw',t:'MakerWorld',url:'https://makerworld.com/pt/@user_3576075419/upload'},
+      {ic:'pr',t:'Printables',url:'https://www.printables.com/@phfpvlab_5891203/models'}]},
     {ic:'yt',t:'Canal no YouTube',d:'Reviews, voos e montagens',url:'https://www.youtube.com/@phfpvlab'},
-    {ic:'pr',t:'STL também no Printables',d:'Mesmos arquivos, outra plataforma',url:'https://www.printables.com/model/1969775-ph-2-cinewhoop-frame-shark-canopy-o4-lite-o4-lite'},
     {ic:'wa',t:'Comunidade no WhatsApp',d:'FPV Brazil Hub: a maior comunidade FPV do Brasil',url:'https://chat.whatsapp.com/ERFfnR7FaG143taR3VjZVD'},
     {ic:'sim',t:'Simulador de drone FPV',d:'FPV Brazil Hub: no navegador, com conta ChatGPT',url:'https://fpvbrazilhub.com.br/simulador'},
     {ic:'cap',t:'Curso grátis de FPV online',d:'Do zero ao primeiro voo',soon:true}
   ];
-  document.getElementById('links').innerHTML=links.map(l=>l.soon
+  document.getElementById('links').innerHTML=links.map(l=>l.duo
+    ?`<section class="frames"><div class="head"><span class="ic">${icons[l.ic]}</span><div><h2>${l.t}</h2><span class="d">${l.d}</span></div></div><div class="duo">${l.duo.map(b=>`<a href="${b.url}" target="_blank" rel="noopener">${icons[b.ic]}${b.t}</a>`).join('')}</div></section>`
+    :l.soon
     ?`<div class="soon"><span class="ic">${icons[l.ic]}</span><span><span class="t">${l.t}</span><span class="d">${l.d}</span></span><span class="tag">Em breve</span></div>`
     :`<a class="btn${l.main?' main':''}" href="${l.url}" target="_blank" rel="noopener"><span class="ic">${icons[l.ic]}</span><span><span class="t">${l.t}</span><span class="d">${l.d}</span></span></a>`
   ).join('');
