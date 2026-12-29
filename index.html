@@ -36,6 +36,7 @@ a.btn.main .d{color:#2c1458}
 .frames h2{font:inherit;font-weight:600;margin:0}
 .frames .d{color:#2c1458}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.duo .wide{grid-column:1/-1}
 .duo a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:8px;border-radius:12px;background:#14072b;color:var(--ink);font-weight:600;text-decoration:none;transition:transform .15s}
 .duo a:hover,.duo a:focus-visible{transform:translateY(-2px);outline:2px solid var(--ink);outline-offset:-2px}
 .duo svg{flex:none;width:20px;height:20px;fill:var(--acc)}
@@ -60,7 +61,6 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:28px}
   const icons={
     bot:'<svg viewBox="0 0 24 24"><path d="M11 2h2v3h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5zM8 9v3h2V9zm6 0v3h2V9zm-6 5v2h8v-2zM1 10h2v5H1zm20 0h2v5h-2zM7 20h4v2H7zm6 0h4v2h-4z" fill-rule="evenodd"/></svg>',
     pdf:'<svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 2v5h5zM8 12v2h8v-2zm0 4v2h8v-2z" fill-rule="evenodd"/></svg>',
-    down:'<svg viewBox="0 0 24 24"><path d="M10 3h4v8h4l-6 6-6-6h4zM4 19h16v2H4z"/></svg>',
     mw:'<svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3 6.7 3.7L12 11.7 5.3 8 12 4.3ZM5 9.7l6 3.3v6.6l-6-3.3V9.7Zm8 9.9V13l6-3.3v6.6l-6 3.3Z"/></svg>',
     yt:'<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg>',
     pr:'<svg viewBox="0 0 24 24"><path d="M5 3h9a6 6 0 0 1 0 12H9v6H5V3Zm4 4v4h5a2 2 0 0 0 0-4H9Z"/></svg>',
@@ -78,15 +78,14 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:28px}
     {ic:'bot',t:'Robô do PH',d:'Robô de mesa com IA, estilo drone FPV',duo:[
       {ic:'mw',t:'MakerWorld',url:'https://makerworld.com/pt/@user_3576075419/upload'},
       {ic:'pr',t:'Printables',url:'https://www.printables.com/model/1985788'},
-      {ic:'pdf',t:'Manual',url:'manual-robo-do-ph.pdf'},
-      {ic:'down',t:'Programa',url:'programa-robo-do-ph.zip'}]},
+      {ic:'pdf',t:'Manual de montagem',wide:1,url:'manual-robo-do-ph.pdf'}]},
     {ic:'yt',t:'Canal no YouTube',d:'Reviews, voos e montagens',url:'https://www.youtube.com/@phfpvlab'},
     {ic:'wa',t:'Comunidade no WhatsApp',d:'FPV Brazil Hub: a maior comunidade FPV do Brasil',url:'https://chat.whatsapp.com/ERFfnR7FaG143taR3VjZVD'},
     {ic:'sim',t:'Simulador de drone FPV',d:'FPV Brazil Hub: no navegador, com conta ChatGPT',url:'https://fpvbrazilhub.com.br/simulador'},
     {ic:'cap',t:'Curso grátis de FPV online',d:'Do zero ao primeiro voo',soon:true}
   ];
   document.getElementById('links').innerHTML=links.map(l=>l.duo
-    ?`<section class="frames"><div class="head"><span class="ic">${icons[l.ic]}</span><div><h2>${l.t}</h2><span class="d">${l.d}</span></div></div><div class="duo">${l.duo.map(b=>`<a href="${b.url}" target="_blank" rel="noopener">${icons[b.ic]}${b.t}</a>`).join('')}</div></section>`
+    ?`<section class="frames"><div class="head"><span class="ic">${icons[l.ic]}</span><div><h2>${l.t}</h2><span class="d">${l.d}</span></div></div><div class="duo">${l.duo.map(b=>`<a${b.wide?' class="wide"':''} href="${b.url}" target="_blank" rel="noopener">${icons[b.ic]}${b.t}</a>`).join('')}</div></section>`
     :l.soon
     ?`<div class="soon"><span class="ic">${icons[l.ic]}</span><span><span class="t">${l.t}</span><span class="d">${l.d}</span></span><span class="tag">Em breve</span></div>`
     :`<a class="btn${l.main?' main':''}" href="${l.url}" target="_blank" rel="noopener"><span class="ic">${icons[l.ic]}</span><span><span class="t">${l.t}</span><span class="d">${l.d}</span></span></a>`
